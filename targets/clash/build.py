@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build mihomo profiles for Hako, Clash Verge Rev, and FlClash.
 
-Each client has one location-switch profile. Muse is now part of Hako.
+Each client has one location-switch profile. The agent group is part of
+Hako (as 🤖 Agents) and of Verge (as 🎨 Muse).
 """
 from __future__ import annotations
 
@@ -41,10 +42,11 @@ GROUP_SAFE = "🛡️ 安全浏览"
 GROUP_FINAL = "🐟 漏网之鱼"
 GROUP_YOUTUBE = "📺 YouTube"
 GROUP_MUSE = "🎨 Muse"
+GROUP_AGENTS = "🤖 Agents"
 GROUP_CN = "🇨🇳 中国代理"
 ANDROID_GROUPS = (GROUP_NA, GROUP_GAME, GROUP_GLOBAL)
 FLCLASH_SELECT_GROUPS = (GROUP_18, GROUP_MISSAV, GROUP_SAFE, GROUP_GAME, GROUP_NA, GROUP_GLOBAL)
-HAKO_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_MUSE, GROUP_GLOBAL, GROUP_CN)
+HAKO_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_AGENTS, GROUP_GLOBAL, GROUP_CN)
 VERGE_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_MUSE, GROUP_GAME, GROUP_GLOBAL, GROUP_CN)
 POLICY_DOMAIN_TARGETS = ANDROID_GROUPS + (GROUP_18, GROUP_MISSAV, GROUP_SAFE, GROUP_FINAL, "DIRECT", "PROXY", "REJECT")
 ALWAYS_DIRECT_PACKAGES = frozenset({"com.follow.clash"})
@@ -346,6 +348,13 @@ def render(
     android_apps = android_apps or {name: [] for name in ANDROID_GROUPS}
     policy_domains = policy_domains or []
     muse_rules = muse_rules or []
+    # rules/muse.list is client-agnostic intent; Hako calls the group
+    # 🤖 Agents, Verge keeps 🎨 Muse. Retarget the loaded rules for Hako.
+    agent_group = GROUP_AGENTS if platform == "hako" else GROUP_MUSE
+    if platform == "hako":
+        muse_rules = [
+            rule.rsplit(",", 1)[0] + f",{GROUP_AGENTS}" for rule in muse_rules
+        ]
     global_domains = global_domains or []
     global_rules = [f"DOMAIN-SUFFIX,{domain},{GROUP_GLOBAL}" for domain in global_domains]
     local_pikvm = not any(
@@ -425,7 +434,7 @@ def render(
         lines.extend(_select_group(GROUP_FINAL, ("DIRECT", "REJECT")))
     else:
         lines.extend(_select_group(GROUP_YOUTUBE, (GROUP_GLOBAL, "DIRECT", GROUP_FINAL)))
-        lines.extend(_select_group(GROUP_MUSE, (GROUP_GLOBAL, "DIRECT", GROUP_FINAL)))
+        lines.extend(_select_group(agent_group, (GROUP_GLOBAL, "DIRECT", GROUP_FINAL)))
         if platform == "verge":
             lines.extend(_select_group(GROUP_GAME, ("DIRECT", GROUP_FINAL)))
         lines.extend(_select_group(GROUP_GLOBAL, ("DIRECT", GROUP_FINAL)))
@@ -508,7 +517,7 @@ def main() -> int:
     parser.add_argument("--policy-domains", default="", help="path to policy-domains.list")
     parser.add_argument(
         "--muse-rules", default=str(Path(__file__).resolve().parents[2] / "rules" / "muse.list"),
-        help="Muse / Meta AI domains for Hako and Verge",
+        help="Agent domains (Muse / Meta AI + Grok Bot via Cursor) for Hako and Verge",
     )
     parser.add_argument(
         "--global-domains",

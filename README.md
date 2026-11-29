@@ -82,14 +82,15 @@ the same file name while using different WireGuard client keys and addresses.
   DNS uses the same group-bound split
   (`redir-host` + `respect-rules`) with each DoH URL bound to the matching group
   (`#📺 YouTube` / `#🎨 Muse` / `#🎮 游戏` / `#🎯 全球直连` / `#🇨🇳 中国代理` / `#🐟 漏网之鱼`).
-- **Hako includes Muse in one 5-group profile.** Same location switch as FlClash,
-  without Android process groups. `📺 YouTube` (youtube rule-set), `🎨 Muse`
-  ([`rules/muse.list`](rules/muse.list)), `🎯 全球直连` (ACL4SSR GFW/media/Telegram),
+- **Hako includes Agents in one 5-group profile.** Same location switch as FlClash,
+  without Android process groups. `📺 YouTube` (youtube rule-set), `🤖 Agents`
+  ([`rules/muse.list`](rules/muse.list): Muse / Meta AI plus Grok Bot via Cursor),
+  `🎯 全球直连` (ACL4SSR GFW/media/Telegram),
   `🇨🇳 中国代理` (`redirect-to-cn` + CN lists + `GEOIP,CN`), `🐟 漏网之鱼` (`MATCH` fallback). Abroad: `🎯 全球直连=DIRECT`, `🇨🇳 中国代理`=China node,
   `🐟 漏网之鱼=DIRECT`. In CN: `🎯 全球直连` / `🐟 漏网之鱼`=overseas node, `🇨🇳 中国代理=DIRECT`.
-  YouTube and Muse default to `🎯 全球直连`. DNS is the
+  YouTube and Agents default to `🎯 全球直连`. DNS is the
   FlClash same-side split (`redir-host` + `respect-rules`) with each DoH URL bound to the
-  matching group (`#📺 YouTube` / `#🎨 Muse` / `#🎯 全球直连` / `#🇨🇳 中国代理` / `#🐟 漏网之鱼`).
+  matching group (`#📺 YouTube` / `#🤖 Agents` / `#🎯 全球直连` / `#🇨🇳 中国代理` / `#🐟 漏网之鱼`).
 - **China-domain list, inlined.** To make CN traffic route (and resolve) via the node
   instead of relying on `GEOIP,CN` — which forces a local/境外 DNS lookup and re-leaks CDN
   services — the builder inline-expands felixonmars `accelerated-domains.china.conf`
@@ -122,7 +123,7 @@ rules/direct.list              # client-agnostic: optional local DIRECT exceptio
 rules/android-apps.list        # Android package -> 🇨🇦 北美 / 🎮 游戏 / 🎯 全球直连
 rules/policy-domains.list      # domain -> 18 / missav / 安全浏览 / 北美 / 游戏
 rules/global-domains.list      # all Clash clients -> 全球直连 (apex and subdomains)
-rules/muse.list                # Muse / Meta AI hosts -> 🎨 Muse
+rules/muse.list                # Agent hosts (Muse / Meta AI + Grok Bot via Cursor) -> 🤖 Agents (Hako) / 🎨 Muse (Verge)
 docs/nekobox-route-snapshot.json # observed Android NekoBox rules; source for the lists above
 targets/shadowrocket/build.py  # emits the Shadowrocket sr-backcn.conf
 targets/clash/build.py         # emits Hako, Clash Verge Rev, and FlClash YAML
@@ -147,7 +148,7 @@ python targets/shadowrocket/build.py --profile cnip \
   --direct-rules rules/direct.list \
   --out dist/shadowrocket/sr-cnip.conf
 
-# Hako: one configuration for both locations, includes Muse
+# Hako: one configuration for both locations, includes Agents
 python targets/clash/build.py --platform hako \
   --rules rules/redirect-to-cn.list \
   --direct-rules rules/direct.list \
@@ -187,7 +188,7 @@ all serve Hako with a sunset header, preserving existing private subscriptions.
 
 Subscribe the matching client to its URL. For clients using local node providers,
 import a device-specific `private-provider.yaml` under **Proxy Sources** and keep it
-private. Android, iPhone (Clash/Hako), and MacBook (Hako, including Muse) now have private Cloudflare full-profile subscriptions that
+private. Android, iPhone (Clash/Hako), and MacBook (Hako, including Agents) now have private Cloudflare full-profile subscriptions that
 combine each device’s public rules with its cloud-managed node provider. Maintenance
 does not depend on iCloud. See [subscriptions/README.md](subscriptions/README.md) for
 the endpoint distinction, agent workflow, local credentials, verification and recovery.

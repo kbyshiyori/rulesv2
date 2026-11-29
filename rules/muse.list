@@ -1,9 +1,11 @@
-# Destinations that must use the Muse select group (Meta / Muse.ai).
+# Destinations that must use the agent select group:
+# Muse (Meta / Muse.ai) and Grok Bot (Cursor backend).
 #
 # Format:
 #   domain-suffix,<domain>
 #   domain,<hostname>
-# Hako and Clash Verge Rev map these to 🎨 Muse. FlClash ignores this file.
+# Hako maps these to 🤖 Agents; Clash Verge Rev maps them to 🎨 Muse.
+# FlClash ignores this file.
 
 domain-suffix,muse.ai
 domain,auth.meta.com
@@ -11,3 +13,7 @@ domain,api.meta.ai
 domain,hatch-api.meta.ai
 domain,hatch.metaaivm.com
 domain,www.multimango.com
+# Grok Bot runs on Cursor infrastructure (api.cursor.com /v0/grokbot,
+# api2.cursor.sh backend, cursor.com dashboard and sign-in), not x.ai.
+domain-suffix,cursor.com
+domain-suffix,cursor.sh

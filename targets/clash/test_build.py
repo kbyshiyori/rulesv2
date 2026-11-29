@@ -51,7 +51,9 @@ class BuildTests(unittest.TestCase):
                     self.assertIn(f"DOMAIN-SUFFIX,kbyshiyori.com,{build.GROUP_GLOBAL}", baseline)
                     self.assertNotIn("pikvm.kbyshiyori.com: system", baseline)
                     if platform == "hako":
-                        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}", baseline)
+                        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}", baseline)
+                        self.assertIn(f"DOMAIN-SUFFIX,cursor.com,{build.GROUP_AGENTS}", baseline)
+                        self.assertIn(f"DOMAIN-SUFFIX,cursor.sh,{build.GROUP_AGENTS}", baseline)
                     for profile in ("backcn", "cnip"):
                         result = subprocess.run(
                             args + ["--profile", profile], check=True, capture_output=True, text=True,
@@ -601,25 +603,28 @@ class BuildTests(unittest.TestCase):
         def group_pos(name: str) -> int:
             return group_block.index(f"  - name: \"{name}\"")
 
-        self.assertLess(group_pos(build.GROUP_YOUTUBE), group_pos(build.GROUP_MUSE))
-        self.assertLess(group_pos(build.GROUP_MUSE), group_pos(build.GROUP_GLOBAL))
+        self.assertLess(group_pos(build.GROUP_YOUTUBE), group_pos(build.GROUP_AGENTS))
+        self.assertLess(group_pos(build.GROUP_AGENTS), group_pos(build.GROUP_GLOBAL))
         self.assertLess(group_pos(build.GROUP_GLOBAL), group_pos(build.GROUP_CN))
         self.assertLess(group_pos(build.GROUP_CN), group_pos(build.GROUP_FINAL))
         youtube_group = text.split(f'  - name: "{build.GROUP_YOUTUBE}"\n', 1)[1].split(
             "  - name:", 1
         )[0]
-        muse_group = text.split(f'  - name: "{build.GROUP_MUSE}"\n', 1)[1].split(
+        muse_group = text.split(f'  - name: "{build.GROUP_AGENTS}"\n', 1)[1].split(
             "  - name:", 1
         )[0]
         self.assertIn(f'      - "{build.GROUP_GLOBAL}"', youtube_group)
         self.assertIn(f'      - "{build.GROUP_GLOBAL}"', muse_group)
         self.assertIn("    use:\n      - private-provider", muse_group)
-        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}", text)
-        self.assertIn(f"DOMAIN,auth.meta.com,{build.GROUP_MUSE}", text)
-        self.assertIn(f"DOMAIN,api.meta.ai,{build.GROUP_MUSE}", text)
-        self.assertIn(f"DOMAIN,hatch-api.meta.ai,{build.GROUP_MUSE}", text)
-        self.assertIn(f"DOMAIN,hatch.metaaivm.com,{build.GROUP_MUSE}", text)
-        self.assertIn(f"DOMAIN,www.multimango.com,{build.GROUP_MUSE}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN,auth.meta.com,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN,api.meta.ai,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN,hatch-api.meta.ai,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN,hatch.metaaivm.com,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN,www.multimango.com,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,cursor.com,{build.GROUP_AGENTS}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,cursor.sh,{build.GROUP_AGENTS}", text)
+        self.assertNotIn(f"  - name: \"{build.GROUP_MUSE}\"", text)
         self.assertNotIn("graph.facebook.com", text)
         self.assertNotIn("facebook.com", text)
         self.assertIn(f"RULE-SET,youtube,{build.GROUP_YOUTUBE}", text)
@@ -639,7 +644,7 @@ class BuildTests(unittest.TestCase):
             text.index(f"MATCH,{build.GROUP_FINAL}"),
         )
         self.assertLess(
-            text.index(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}"),
+            text.index(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}"),
             text.index(f"RULE-SET,youtube,{build.GROUP_YOUTUBE}"),
         )
         self.assertLess(
@@ -650,8 +655,8 @@ class BuildTests(unittest.TestCase):
             text.index(f"RULE-SET,acl-gfw,{build.GROUP_GLOBAL}"),
             text.index(f"GEOIP,CN,{build.GROUP_CN},no-resolve"),
         )
-        self.assertIn('    "+.muse.ai": "https://dns.example/dns-query#🎨 Muse"', text)
-        self.assertIn('    "auth.meta.com": "https://dns.example/dns-query#🎨 Muse"', text)
+        self.assertIn('    "+.muse.ai": "https://dns.example/dns-query#🤖 Agents"', text)
+        self.assertIn('    "auth.meta.com": "https://dns.example/dns-query#🤖 Agents"', text)
         self.assertNotIn("graph.facebook.com", text)
         self.assertIn(
             '    "+.xiaohongshu.com": "https://223.5.5.5/dns-query#🇨🇳 中国代理"',

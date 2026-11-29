@@ -105,7 +105,8 @@ python targets/clash/build.py --platform hako \
   --direct-rules rules/direct.list \
   --muse-rules rules/muse.list \
   --out /tmp/clash-hako.yaml
-grep -n 'DOMAIN-SUFFIX,muse.ai,🎨 Muse' /tmp/clash-hako.yaml
+grep -n 'DOMAIN-SUFFIX,muse.ai,🤖 Agents' /tmp/clash-hako.yaml
+grep -n 'DOMAIN-SUFFIX,cursor.com,🤖 Agents' /tmp/clash-hako.yaml
 grep -n 'RULE-SET,youtube,📺 YouTube' /tmp/clash-hako.yaml
 grep -n 'RULE-SET,acl-gfw,🎯 全球直连' /tmp/clash-hako.yaml
 grep -n 'GEOIP,CN,🇨🇳 中国代理' /tmp/clash-hako.yaml
@@ -132,7 +133,7 @@ grep -n 'hoyoverse.com.*#🎮 游戏' /tmp/clash-verge.yaml
 For a DNS change also pass `--dns 'https://dns.nextdns.io/PLACEHOLDER'` and confirm the
 FlClash / Hako / Verge `nameserver-policy` foreign entries (and Shadowrocket
 `dns-server`) use that URL. For Hako and Verge, the same URL appears with a `#分组` suffix
-(`#🎮 游戏`, `#📺 YouTube`, `#🎨 Muse`, `#🎯 全球直连`). FlClash `🎮 游戏` stays on AliDNS
+(`#🎮 游戏`, `#📺 YouTube`, `#🤖 Agents` on Hako / `#🎨 Muse` on Verge, `#🎯 全球直连`). FlClash `🎮 游戏` stays on AliDNS
 when explicitly resolved via that group, but game domains have no dedicated FlClash
 routing/DNS entries and follow normal rules/fallback. The foreign URL is only on `🎯 全球直连` / `🇨🇦 北美` / `🔞 18` /
 `🎬 missav`. Never commit a real NextDNS URL.
@@ -162,7 +163,7 @@ provided through each agent's CLOUDFLARE_API_TOKEN Secret and the local gitignor
 `.env.subscriptions`; never print them. A legacy local `.env.cloudflare` fallback remains.
 Rules continue to publish to Pages; the authenticated Worker assembles the full
 selected device profile when it refreshes. iPhone uses Hako through a sunset alias and MacBook uses
-Hako (including Muse); Windows and AVP have not been migrated. Use --device explicitly for non-Android.
+Hako (including Agents); Windows and AVP have not been migrated. Use --device explicitly for non-Android.
 
 Shared device tokens are available through the Google Drive plugin in
 `Agents/cloudflare/.env.subscriptions`; see the subscription guide for the exact
