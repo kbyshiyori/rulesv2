@@ -2,16 +2,17 @@
 
 **Android、iPhone、MacBook 节点的维护来源是 Cloudflare。**
 公开规则、构建器、Worker 和发布工具保存在本仓库；各设备节点存在 Worker 各自的
-`ANDROID_CONFIG` / `IPHONE_CONFIG` / `MACBOOK_CONFIG` JSON 运行时变量中。本机 `dist/subscriptions/` 是可删除、可重建的
+`ANDROID_CONFIG` / `IPHONE_CONFIG` / `MACBOOK_CONFIG` / `IMAC_CONFIG` JSON 运行时变量中。本机 `dist/subscriptions/` 是可删除、可重建的
 私密工作副本和备份，不是另一份长期维护的节点来源。
 
-已接入以下三个设备，各有独立订阅令牌：
+已接入以下四个设备，各有独立订阅令牌：
 
 | `--device` | 完整配置的公共来源 | 节点配置 |
 | --- | --- | --- |
 | `android`（默认） | `flclash.yaml` | 现有 Android 节点，IPv6 关闭 |
 | `iphone` | `clash-backcn.yaml`（sunset，内容同 `clash-hako.yaml`） | iPhone Clash/Hako YAML，DMIT 使用 Vision |
 | `macbook` | `clash-backcn-muse.yaml`（sunset，内容同 `clash-hako.yaml`） | MacBook Hako（含 Muse）YAML，DMIT 使用 h2mux |
+| `imac` | `clash-backcn-muse.yaml`（sunset，内容同 `clash-hako.yaml`） | 与 MacBook 相同的主配置，节点复用 Android 线路 |
 
 这是 Clash YAML 订阅；iPhone 此入口不是 Shadowrocket 的 `.conf` 配置。
 iPhone 与 MacBook 的 IPv6 跟随各自公共主配置。Windows、AVP 尚未迁移。
@@ -29,7 +30,7 @@ Hako 已合并原 Muse 配置，境内外使用同一份 `clash-hako.yaml`，只
   发布权限为当前账户的 Workers Scripts Write / Edit，覆盖账户内 Worker 脚本。
   不上传到 Google Drive。本机 gitignored `.env.cloudflare` 仅作为已有兼容入口。
 - `.env.subscriptions`：账户 ID、Worker 名称、服务根地址，以及现有
-  `ANDROID_SUBSCRIPTION_TOKEN`、`IPHONE_SUBSCRIPTION_TOKEN`、`MACBOOK_SUBSCRIPTION_TOKEN`。
+  `ANDROID_SUBSCRIPTION_TOKEN`、`IPHONE_SUBSCRIPTION_TOKEN`、`MACBOOK_SUBSCRIPTION_TOKEN`、`IMAC_SUBSCRIPTION_TOKEN`。
 
 ### Google Drive 共享设备令牌入口
 

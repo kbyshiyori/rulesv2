@@ -20,7 +20,7 @@ Read `README.md` here before changing or deploying subscriptions.
   publisher changes, Worker tests for Worker changes. Verify after deployment.
 - Deployment failures may occur after upload: use `--verify` to resolve the state
   before retrying. Document actual live verification and remaining client limits.
-- Android, iPhone (Clash backcn), and MacBook (Muse) are deployed. Choose the device
+- Android, iPhone (Clash backcn), MacBook (Muse), and iMac (Muse profile, Android nodes) are deployed. Choose the device
   explicitly; preserve other device bindings. Only use `--bootstrap --provider` for
   a user-requested first migration, never to overwrite an existing cloud device.
   Windows and AVP have not been migrated.
