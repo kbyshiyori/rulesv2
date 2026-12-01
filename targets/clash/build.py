@@ -332,7 +332,6 @@ def _desktop_dns(
 
 
 def render(
-    profile: str,
     domains: list[str],
     direct_rules: list[str],
     dns: str,
@@ -342,7 +341,6 @@ def render(
     muse_rules: list[str] | None = None,
     global_domains: list[str] | None = None,
 ) -> str:
-    # profile is a sunset compatibility argument; routing depends only on the client.
     if platform not in PLATFORMS:
         raise ValueError(f"unsupported platform: {platform}")
     android_apps = android_apps or {name: [] for name in ANDROID_GROUPS}
@@ -506,10 +504,6 @@ def render(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--profile", choices=["backcn", "cnip"], default="",
-        help="SUNSET: accepted for compatibility; ignored (one profile per client)",
-    )
     parser.add_argument("--platform", choices=list(PLATFORMS), default="hako")
     parser.add_argument("--rules", required=True, help="path to redirect-to-cn.list")
     parser.add_argument("--direct-rules", required=True, help="path to direct.list")
@@ -527,18 +521,13 @@ def main() -> int:
     parser.add_argument("--dns", default="", help="foreign DoH URL; defaults to Cloudflare")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
-    if args.profile:
-        print("warning: --profile is SUNSET and ignored; switch groups by location", file=sys.stderr)
-
     domains = load_domains(args.rules)
     direct_rules = load_direct_rules(args.direct_rules)
     android_apps = load_android_apps(args.android_apps) if args.android_apps else None
     policy_domains = load_policy_domains(args.policy_domains) if args.policy_domains else None
     muse_rules = load_muse_rules(args.muse_rules) if args.muse_rules else None
     global_domains = load_domains(args.global_domains)
-    profile = args.profile or "backcn"
     text = render(
-        profile,
         domains,
         direct_rules,
         args.dns,

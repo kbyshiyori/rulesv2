@@ -15,18 +15,6 @@ platform value.
 All profiles use `redir-host`, `respect-rules`, and group-bound DNS resolvers.
 MetaCubeX MRS CN-domain, CN-IP, ads and YouTube sets are combined with ACL4SSR providers.
 
-### Sunset compatibility
-
-The old Hako backcn/cnip split is **SUNSET**. `--profile backcn` and `--profile cnip`
-are accepted with a warning and produce the same client configuration. Change group
-selections when moving between CN and abroad; do not change configuration files.
-
-`clash-backcn.yaml`, `clash-cnip.yaml`, and `clash-backcn-muse.yaml` remain published
-as aliases of `clash-hako.yaml`, each with a `# SUNSET` header. They no longer carry
-separate routing behavior. Existing iPhone/MacBook private subscriptions continue to
-work through these aliases without a Worker deployment. New subscriptions should
-use `clash-hako.yaml`. Shadowrocket's separate builder remains unchanged.
-
 ## Private node setup
 
 Published profiles contain no node or credential. They declare a file Proxy Source named
@@ -48,7 +36,7 @@ Use `--global-domains <path>` to supply another suffix list.
 
 ## Clash Verge Rev on Windows
 
-One published file, not backcn/cnip. Same location-switch idea as Hako/FlClash, with
+One published file. Same location-switch idea as Hako/FlClash, with
 Windows process matching for 原神. Group names follow ACL4SSR (emoji + label).
 
 | Group | What it matches | Typical pick |
@@ -100,7 +88,7 @@ from routing and DNS policies, allowing them to follow the normal rules and fall
 
 ## FlClash on Android
 
-One published file, not backcn/cnip. Location is a group selection, not a second
+One published file. Location is a group selection, not a second
 subscription.
 
 | Group | What it matches | Typical pick |
@@ -241,7 +229,7 @@ adb forward --remove tcp:19090
 
 ## Hako on iOS / macOS (5 groups, includes Agents)
 
-One published file, not backcn/cnip. Same location-switch idea as FlClash, without Android
+One published file. Same location-switch idea as FlClash, without Android
 process groups or the extra 18 / missav / 北美 / 游戏 / 安全浏览 selectors. Group names
 follow ACL4SSR (emoji + label).
 
@@ -292,6 +280,6 @@ python build.py --platform flclash \
 
 ```
 
-Pass `--dns "$NEXTDNS_DOH_URL"` for Hako/Verge/FlClash to use the same foreign resolver as
-the Shadowrocket profiles. Without it, those builders use Cloudflare DoH. CN names use
+Pass `--dns "$NEXTDNS_DOH_URL"` for Hako/Verge/FlClash to use the configured foreign resolver.
+Without it, those builders use Cloudflare DoH. CN names use
 `https://223.5.5.5/dns-query`. All three clients dial each resolver through the matching group.

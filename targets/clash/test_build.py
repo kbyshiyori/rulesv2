@@ -12,26 +12,25 @@ class BuildTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         domains = build.load_domains(str(root / "rules" / "global-domains.list"))
         for platform in build.PLATFORMS:
-            for profile in ("backcn", "cnip"):
-                with self.subTest(platform=platform, profile=profile):
-                    text = build.render(
-                        profile, ["kbyshiyori.com"], [], "https://dns.example/dns-query",
-                        platform=platform, global_domains=domains,
-                    )
-                    rule = f"  - DOMAIN-SUFFIX,kbyshiyori.com,{build.GROUP_GLOBAL}\n"
-                    dns_policy = (
-                        '    "+.kbyshiyori.com": '
-                        f'"https://dns.example/dns-query#{build.GROUP_GLOBAL}"'
-                    )
-                    self.assertIn(rule, text)
-                    self.assertIn(dns_policy, text)
-                    self.assertEqual(text.count('    "+.kbyshiyori.com":'), 1)
-                    self.assertLess(text.index(rule), text.index("  - RULE-SET,cn-domain,"))
-                    self.assertLess(text.index(rule), text.index("  - DOMAIN-SUFFIX,kbyshiyori.com,", text.index(rule) + len(rule)))
-                    self.assertNotIn("  - DOMAIN,pikvm.kbyshiyori.com,DIRECT", text)
-                    self.assertNotIn("    pikvm.kbyshiyori.com: system", text)
+            with self.subTest(platform=platform):
+                text = build.render(
+                    ["kbyshiyori.com"], [], "https://dns.example/dns-query",
+                    platform=platform, global_domains=domains,
+                )
+                rule = f"  - DOMAIN-SUFFIX,kbyshiyori.com,{build.GROUP_GLOBAL}\n"
+                dns_policy = (
+                    '    "+.kbyshiyori.com": '
+                    f'"https://dns.example/dns-query#{build.GROUP_GLOBAL}"'
+                )
+                self.assertIn(rule, text)
+                self.assertIn(dns_policy, text)
+                self.assertEqual(text.count('    "+.kbyshiyori.com":'), 1)
+                self.assertLess(text.index(rule), text.index("  - RULE-SET,cn-domain,"))
+                self.assertLess(text.index(rule), text.index("  - DOMAIN-SUFFIX,kbyshiyori.com,", text.index(rule) + len(rule)))
+                self.assertNotIn("  - DOMAIN,pikvm.kbyshiyori.com,DIRECT", text)
+                self.assertNotIn("    pikvm.kbyshiyori.com: system", text)
 
-    def test_cli_defaults_and_sunset_profiles_produce_the_same_client_config(self) -> None:
+    def test_cli_defaults_produce_the_client_config(self) -> None:
         root = Path(__file__).resolve().parents[2]
         with TemporaryDirectory() as directory:
             output = Path(directory) / "profile.yaml"
@@ -54,29 +53,21 @@ class BuildTests(unittest.TestCase):
                         self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}", baseline)
                         self.assertIn(f"DOMAIN-SUFFIX,cursor.com,{build.GROUP_AGENTS}", baseline)
                         self.assertIn(f"DOMAIN-SUFFIX,cursor.sh,{build.GROUP_AGENTS}", baseline)
-                    for profile in ("backcn", "cnip"):
-                        result = subprocess.run(
-                            args + ["--profile", profile], check=True, capture_output=True, text=True,
-                        )
-                        self.assertIn("SUNSET", result.stderr)
-                        self.assertEqual(output.read_text(), baseline)
             rejected = subprocess.run(
                 command + ["--platform", "muse"], capture_output=True, text=True,
             )
             self.assertNotEqual(rejected.returncode, 0)
 
-    def test_location_profiles_are_sunset_for_all_clients(self) -> None:
+    def test_single_profile_for_all_clients(self) -> None:
         self.assertEqual(build.PLATFORMS, ("hako", "verge", "flclash"))
         for platform in build.PLATFORMS:
             with self.subTest(platform=platform):
-                backcn = build.render("backcn", ["xiaohongshu.com"], [], "", platform)
-                cnip = build.render("cnip", ["xiaohongshu.com"], [], "", platform)
-                self.assertEqual(backcn, cnip)
-                self.assertIn(f"MATCH,{build.GROUP_FINAL}", backcn)
-                self.assertIn("enhanced-mode: redir-host", backcn)
-                self.assertNotIn("  - name: PROXY", backcn)
+                text = build.render(["xiaohongshu.com"], [], "", platform)
+                self.assertIn(f"MATCH,{build.GROUP_FINAL}", text)
+                self.assertIn("enhanced-mode: redir-host", text)
+                self.assertNotIn("  - name: PROXY", text)
         with self.assertRaises(ValueError):
-            build.render("", [], [], "", "muse")
+            build.render([], [], "", "muse")
 
     def test_direct_intents_are_translated(self) -> None:
         with TemporaryDirectory() as directory:
@@ -97,7 +88,7 @@ class BuildTests(unittest.TestCase):
             )
 
     def test_private_provider_is_a_local_file_without_embedded_nodes(self) -> None:
-        text = build.render("cnip", [], [], "")
+        text = build.render([], [], "")
         self.assertIn("  private-provider:\n    type: file", text)
         self.assertIn(f'    path: "{build.PRIVATE_PROVIDER_PATH}"', text)
         self.assertIn(f'      url: "{build.HEALTH_CHECK_URL}"', text)
@@ -109,7 +100,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("password:", text)
 
     def test_hako_youtube_inherits_global_but_accepts_individual_nodes(self) -> None:
-        text = build.render("", [], [], "https://dns.example/dns-query")
+        text = build.render([], [], "https://dns.example/dns-query")
         self.assertIn(f"  - RULE-SET,youtube,{build.GROUP_YOUTUBE}", text)
         self.assertIn(
             f'    "rule-set:youtube": "https://dns.example/dns-query#{build.GROUP_YOUTUBE}"', text,
@@ -137,10 +128,9 @@ class BuildTests(unittest.TestCase):
             str(root / "rules" / "policy-domains.list")
         )
         baseline = build.render(
-            "backcn", ["xiaohongshu.com"], [], "https://dns.example/dns-query"
+            ["xiaohongshu.com"], [], "https://dns.example/dns-query"
         )
         with_lists = build.render(
-            "backcn",
             ["xiaohongshu.com"],
             [],
             "https://dns.example/dns-query",
@@ -164,17 +154,10 @@ class BuildTests(unittest.TestCase):
         policy_domains = build.load_policy_domains(
             str(root / "rules" / "policy-domains.list")
         )
-        text = build.render(
-            "backcn", ["xiaohongshu.com"],
+        text = build.render(["xiaohongshu.com"],
             ["IP-CIDR,192.0.2.1/32,DIRECT,no-resolve"],
             "https://dns.example/dns-query", "verge", None, policy_domains, muse_rules,
         )
-        same_if_cnip = build.render(
-            "cnip", ["xiaohongshu.com"],
-            ["IP-CIDR,192.0.2.1/32,DIRECT,no-resolve"],
-            "https://dns.example/dns-query", "verge", None, policy_domains, muse_rules,
-        )
-        self.assertEqual(text, same_if_cnip)
         self.assertIn("find-process-mode: always", text)
         self.assertIn("enhanced-mode: redir-host", text)
         self.assertIn("respect-rules: true", text)
@@ -262,7 +245,7 @@ class BuildTests(unittest.TestCase):
             text,
         )
         self.assertNotIn('"https://dns.example/dns-query"', text)
-        self.assertNotIn("PROCESS-NAME,YuanShen.exe", build.render("backcn", [], [], ""))
+        self.assertNotIn("PROCESS-NAME,YuanShen.exe", build.render([], [], ""))
         self.assertNotIn("geolocation-!cn", text)
         self.assertIn(
             f"{build.ACL4SSR_BASE}/Providers/ProxyGFWlist.yaml",
@@ -311,15 +294,9 @@ class BuildTests(unittest.TestCase):
         policy_domains = build.load_policy_domains(
             str(root / "rules" / "policy-domains.list")
         )
-        text = build.render(
-            "backcn", ["xiaohongshu.com"], [],
+        text = build.render(["xiaohongshu.com"], [],
             "https://dns.example/dns-query", "flclash", apps, policy_domains,
         )
-        same_if_cnip = build.render(
-            "cnip", ["xiaohongshu.com"], [],
-            "https://dns.example/dns-query", "flclash", apps, policy_domains,
-        )
-        self.assertEqual(text, same_if_cnip)
         self.assertIn("find-process-mode: always", text)
         self.assertIn("enhanced-mode: redir-host", text)
         self.assertIn("respect-rules: true", text)
@@ -417,8 +394,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("proxy-server-nameserver:\n    - system", text)
         self.assertNotIn("direct-nameserver:", text)
         self.assertNotIn("enhanced-mode: fake-ip", text)
-        default_dns = build.render(
-            "backcn", ["xiaohongshu.com"], [], "", "flclash", apps, policy_domains,
+        default_dns = build.render(["xiaohongshu.com"], [], "", "flclash", apps, policy_domains,
         )
         self.assertIn(
             f'    "rule-set:youtube": "https://1.1.1.1/dns-query#{build.GROUP_GLOBAL}"',
@@ -550,7 +526,7 @@ class BuildTests(unittest.TestCase):
         self.assertLess(group_pos(build.GROUP_GLOBAL), group_pos(build.GROUP_FINAL))
         self.assertNotIn("geolocation-!cn", text)
         self.assertNotIn("GEOIP,!CN", text)
-        self.assertIn("ACL4SSR", build.render("", [], [], ""))
+        self.assertIn("ACL4SSR", build.render([], [], ""))
         self.assertIn(
             f"{build.ACL4SSR_BASE}/Providers/ProxyGFWlist.yaml",
             text,
@@ -578,15 +554,9 @@ class BuildTests(unittest.TestCase):
     def test_hako_is_a_five_group_universal_profile(self) -> None:
         root = Path(__file__).resolve().parents[2]
         muse_rules = build.load_muse_rules(str(root / "rules" / "muse.list"))
-        text = build.render(
-            "backcn", ["xiaohongshu.com"], [],
+        text = build.render(["xiaohongshu.com"], [],
             "https://dns.example/dns-query", "hako", None, None, muse_rules,
         )
-        same_if_cnip = build.render(
-            "cnip", ["xiaohongshu.com"], [],
-            "https://dns.example/dns-query", "hako", None, None, muse_rules,
-        )
-        self.assertEqual(text, same_if_cnip)
         self.assertIn("enhanced-mode: redir-host", text)
         self.assertIn("respect-rules: true", text)
         self.assertNotIn("find-process-mode:", text)
@@ -687,7 +657,7 @@ class BuildTests(unittest.TestCase):
             f"{build.ACL4SSR_BASE}/Providers/ProxyGFWlist.yaml",
             text,
         )
-        self.assertIn("ACL4SSR", build.render("", [], [], ""))
+        self.assertIn("ACL4SSR", build.render([], [], ""))
 
 
 if __name__ == "__main__":

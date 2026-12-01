@@ -2,7 +2,7 @@ name: build-rules
 
 on:
   schedule:
-    # Johnshall rebuilds upstream ~08:00 Beijing (00:00 UTC); build a bit after.
+    # Daily refresh of the published profiles.
     - cron: "0 1 * * *"
   workflow_dispatch: {}
   push:
@@ -38,22 +38,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build Shadowrocket backcn config
-        run: |
-          python targets/shadowrocket/build.py \
-            --rules rules/redirect-to-cn.list \
-            --direct-rules rules/direct.list \
-            --dns "$NEXTDNS_DOH_URL" \
-            --out _site/sr-backcn.conf
 
-      - name: Build Shadowrocket cnip config
-        run: |
-          python targets/shadowrocket/build.py \
-            --profile cnip \
-            --rules rules/redirect-to-cn.list \
-            --direct-rules rules/direct.list \
-            --dns "$NEXTDNS_DOH_URL" \
-            --out _site/sr-cnip.conf
 
       - name: Build Hako profile
         run: |
@@ -87,22 +72,9 @@ jobs:
             --dns "$NEXTDNS_DOH_URL" \
             --out _site/flclash.yaml
 
-      # Existing iPhone/MacBook subscriptions still request these paths.
-      # Keep sunset aliases while all clients migrate to clash-hako.yaml.
-      - name: Publish sunset Hako aliases
-        run: |
-          python - <<'PYTHON'
-          from pathlib import Path
-          source = Path("_site/clash-hako.yaml").read_text()
-          for name in ("clash-backcn.yaml", "clash-cnip.yaml", "clash-backcn-muse.yaml"):
-              Path("_site", name).write_text(
-                  "# SUNSET: compatibility alias of clash-hako.yaml; switch groups by location.\n" + source
-              )
-          PYTHON
 
       - name: Test builders
         run: |
-          python -m unittest discover -s targets/shadowrocket -p 'test_*.py'
           python -m unittest discover -s targets/clash -p 'test_*.py'
 
       # enablement:true turns Pages on (Source: GitHub Actions) via API on first run,

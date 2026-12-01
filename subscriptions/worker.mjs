@@ -17,9 +17,9 @@ async function tokenHash(token) {
 
 const DEVICES = {
   android: { binding: 'ANDROID_CONFIG', profile: 'flclash.yaml', ipv6Off: true },
-  iphone: { binding: 'IPHONE_CONFIG', profile: 'clash-backcn.yaml', ipv6Off: false },
-  macbook: { binding: 'MACBOOK_CONFIG', profile: 'clash-backcn-muse.yaml', ipv6Off: false },
-  imac: { binding: 'IMAC_CONFIG', profile: 'clash-backcn-muse.yaml', ipv6Off: false },
+  iphone: { binding: 'IPHONE_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
+  macbook: { binding: 'MACBOOK_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
+  imac: { binding: 'IMAC_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
   windows: { binding: 'WINDOWS_CONFIG', profile: 'clash-verge.yaml', ipv6Off: false },
   avp: { binding: 'AVP_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
 };
