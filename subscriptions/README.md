@@ -10,14 +10,21 @@
 | `--device` | 完整配置的公共来源 | 节点配置 |
 | --- | --- | --- |
 | `android`（默认） | `flclash.yaml` | 现有 Android 节点，IPv6 关闭 |
-| `iphone` | `clash-hako.yaml` | iPhone Clash/Hako YAML，DMIT 使用 Vision |
-| `macbook` | `clash-hako.yaml` | MacBook Hako YAML，DMIT 使用 h2mux |
-| `imac` | `clash-hako.yaml` | 与 MacBook 相同的主配置，节点复用 Android 线路 |
-| `windows` | `clash-verge.yaml` | Windows Clash Verge Rev，节点与 MacBook 同线（h2mux） |
-| `avp` | `clash-hako.yaml` | Vision Pro Hako，DMIT 使用 Vision（同 iPhone 线） |
+| `iphone` | `clash-hako.yaml` | DMIT 使用 h2mux（VLESS 与 MacBook / Windows 共用）；WireGuard 用本机 IP 与密钥 |
+| `macbook` | `clash-hako.yaml` | DMIT 使用 h2mux（VLESS 与 iPhone / Windows 共用）；WireGuard 用本机 IP 与密钥 |
+| `imac` | `clash-hako.yaml` | 节点与 Android 逐字节相同（同一份 provider），仅客户端 profile 不同 |
+| `windows` | `clash-verge.yaml` | VLESS 与 MacBook 相同（h2mux）；WireGuard 用本机 IP 与密钥 |
+| `avp` | `clash-hako.yaml` | DMIT 仍使用 Vision 且 UUID 独立（尚未与 iPhone / MacBook / Windows 对齐）；WireGuard 用本机 IP 与密钥 |
 
 这是 Clash YAML 订阅。
 iPhone 与 MacBook 的 IPv6 跟随各自公共主配置。六个设备已全部迁移。
+
+节点构成（2026-12-01 按线上 binding 核对）：DMIT 的 h2mux VLESS 按服务器共用
+UUID，iPhone / MacBook / Windows / Android / iMac 五台一致；JPTY1 的 Vision
+节点六台共用同一 UUID。AVP 是例外：DMIT 仍为 Vision、UUID 独立。WireGuard
+各台使用自己的隧道 IP 与私钥（wgjpin 子网尾号：MacBook .2、iPhone .3、
+Windows .5、AVP .6），只有 Android 与 iMac 因 provider 完全相同而共用同一
+WG 身份（.4）。
 
 Hako 已合并原 Muse 配置，境内外使用同一份 `clash-hako.yaml`，只切换分组出口。
 三个 Clash 客户端均将 `kbyshiyori.com`
