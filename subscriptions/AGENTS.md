@@ -20,7 +20,7 @@ Read `README.md` here before changing or deploying subscriptions.
   publisher changes, Worker tests for Worker changes. Verify after deployment.
 - Deployment failures may occur after upload: use `--verify` to resolve the state
   before retrying. Document actual live verification and remaining client limits.
-- Android, iPhone (Clash backcn), MacBook (Muse), iMac (Muse profile, Android nodes), Windows (Verge), and AVP (Hako) are deployed. Choose the device
+- Android, iPhone (Hako), MacBook (Hako), iMac (Hako profile, Android nodes), Windows (Verge), and AVP (Hako) are deployed. Choose the device
   explicitly; preserve other device bindings. Only use `--bootstrap --provider` for
   a user-requested first migration, never to overwrite an existing cloud device.
 

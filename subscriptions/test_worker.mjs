@@ -108,7 +108,7 @@ test('upstream errors and profile format drift fail without exposing secrets', a
 
 
 test('device secrets are isolated and each device selects its public rules', async () => {
-  const devices = {android: 'flclash.yaml', iphone: 'clash-backcn.yaml', macbook: 'clash-backcn-muse.yaml', imac: 'clash-backcn-muse.yaml', windows: 'clash-verge.yaml', avp: 'clash-hako.yaml'};
+  const devices = {android: 'flclash.yaml', iphone: 'clash-hako.yaml', macbook: 'clash-hako.yaml', imac: 'clash-hako.yaml', windows: 'clash-verge.yaml', avp: 'clash-hako.yaml'};
   const tokens = {android: 'a'.repeat(43), iphone: 'b'.repeat(43), macbook: 'c'.repeat(43), imac: 'd'.repeat(43), windows: 'e'.repeat(43), avp: 'f'.repeat(43)};
   const multiEnv = Object.fromEntries(Object.keys(devices).map(d => [d.toUpperCase() + '_CONFIG', JSON.stringify({tokenHash: createHash('sha256').update(tokens[d]).digest('hex'), provider: provider.replace('example', d)})]));
   const originalFetch = globalThis.fetch;

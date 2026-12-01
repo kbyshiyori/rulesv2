@@ -10,18 +10,17 @@
 | `--device` | 完整配置的公共来源 | 节点配置 |
 | --- | --- | --- |
 | `android`（默认） | `flclash.yaml` | 现有 Android 节点，IPv6 关闭 |
-| `iphone` | `clash-backcn.yaml`（sunset，内容同 `clash-hako.yaml`） | iPhone Clash/Hako YAML，DMIT 使用 Vision |
-| `macbook` | `clash-backcn-muse.yaml`（sunset，内容同 `clash-hako.yaml`） | MacBook Hako（含 Muse）YAML，DMIT 使用 h2mux |
-| `imac` | `clash-backcn-muse.yaml`（sunset，内容同 `clash-hako.yaml`） | 与 MacBook 相同的主配置，节点复用 Android 线路 |
+| `iphone` | `clash-hako.yaml` | iPhone Clash/Hako YAML，DMIT 使用 Vision |
+| `macbook` | `clash-hako.yaml` | MacBook Hako YAML，DMIT 使用 h2mux |
+| `imac` | `clash-hako.yaml` | 与 MacBook 相同的主配置，节点复用 Android 线路 |
 | `windows` | `clash-verge.yaml` | Windows Clash Verge Rev，节点与 MacBook 同线（h2mux） |
 | `avp` | `clash-hako.yaml` | Vision Pro Hako，DMIT 使用 Vision（同 iPhone 线） |
 
-这是 Clash YAML 订阅；iPhone 此入口不是 Shadowrocket 的 `.conf` 配置。
+这是 Clash YAML 订阅。
 iPhone 与 MacBook 的 IPv6 跟随各自公共主配置。六个设备已全部迁移。
 
 Hako 已合并原 Muse 配置，境内外使用同一份 `clash-hako.yaml`，只切换分组出口。
-上述旧文件名保留为带 `# SUNSET` 标记的兼容别名；现有 Worker 无需重新部署，
-设备更新完整订阅即可获取统一配置。三个 Clash 客户端均将 `kbyshiyori.com`
+三个 Clash 客户端均将 `kbyshiyori.com`
 及全部子域名（包括 PiKVM）交给 `🎯 全球直连` 分组及其 DNS。
 
 ## 接手时先读这里
@@ -241,12 +240,13 @@ python3.12 subscriptions/publish.py --pull --discard-local
 | `android-revision.json` | 目标服务和节点内容的基线哈希 |
 | `android-config-url.txt` | 手机应订阅的完整配置 URL |
 | `android-url.txt` | 仅节点的 URL，兼容最初的文件名 |
-| `flclash.yaml` | 已验证完整配置的私密快照 |
+| `android-flclash.yaml` | 已验证完整配置的私密快照（命名规则：`<device>-<公共 profile>`，每台设备一份、不互相覆盖） |
 | `backups/*-android-provider.yaml` | 带时间戳的节点备份 |
 
 备份含凭据，避免复制到跟踪文件中，也不要在 diff/日志中展示备份全文。
-iPhone、MacBook 对应输出使用 `iphone-`、`macbook-` 前缀；完整快照分别为
-`clash-backcn.yaml`、`clash-backcn-muse.yaml`。所有客户端导入 `*-config-url.txt` 内的地址。
+其他设备对应输出同样使用各自的 `<device>-` 前缀，完整快照为
+`<device>-<公共 profile>`（如 `iphone-clash-hako.yaml`）。所有客户端导入
+`*-config-url.txt` 内的地址。
 原有 iCloud 文件和最初的备份保留作历史副本；维护流程已不依赖它们。
 
 服务端部署后已验证三个设备的节点字节一致、完整配置可解析、鉴权和令牌隔离。

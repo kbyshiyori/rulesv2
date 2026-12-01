@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-DEVICES = {'android': 'flclash.yaml', 'iphone': 'clash-backcn.yaml', 'macbook': 'clash-backcn-muse.yaml', 'imac': 'clash-backcn-muse.yaml', 'windows': 'clash-verge.yaml', 'avp': 'clash-hako.yaml'}
+DEVICES = {'android': 'flclash.yaml', 'iphone': 'clash-hako.yaml', 'macbook': 'clash-hako.yaml', 'imac': 'clash-hako.yaml', 'windows': 'clash-verge.yaml', 'avp': 'clash-hako.yaml'}
 DEVICE = 'android'
 PRIVATE_DIR = ROOT / 'dist/subscriptions'
 DEFAULT_PROVIDER = PRIVATE_DIR / 'android-provider.yaml'
@@ -240,7 +240,7 @@ def pull(base, token, discard_local=False):
 def save_outputs(base, token, full_profile):
     write_private(PRIVATE_DIR / (DEVICE + '-url.txt'), base + f'/{DEVICE}/' + token + '/provider.yaml\n')
     write_private(PRIVATE_DIR / (DEVICE + '-config-url.txt'), base + f'/{DEVICE}/' + token + '/config.yaml\n')
-    write_private(PRIVATE_DIR / DEVICES[DEVICE], full_profile)
+    write_private(PRIVATE_DIR / (DEVICE + '-' + DEVICES[DEVICE]), full_profile)
 
 
 def deploy(account, worker, token, provider):
