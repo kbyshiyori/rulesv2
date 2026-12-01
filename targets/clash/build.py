@@ -428,15 +428,15 @@ def render(
     ])
     if platform == "flclash":
         for name in FLCLASH_SELECT_GROUPS:
-            lines.extend(_select_group(name, ("DIRECT", GROUP_FINAL)))
+            lines.extend(_select_group(name, ("DIRECT",)))
         lines.extend(_select_group(GROUP_FINAL, ("DIRECT", "REJECT")))
     else:
-        lines.extend(_select_group(GROUP_YOUTUBE, (GROUP_GLOBAL, "DIRECT", GROUP_FINAL)))
-        lines.extend(_select_group(agent_group, (GROUP_GLOBAL, "DIRECT", GROUP_FINAL)))
+        lines.extend(_select_group(GROUP_YOUTUBE, ("DIRECT",)))
+        lines.extend(_select_group(agent_group, ("DIRECT",)))
         if platform == "verge":
-            lines.extend(_select_group(GROUP_GAME, ("DIRECT", GROUP_FINAL)))
-        lines.extend(_select_group(GROUP_GLOBAL, ("DIRECT", GROUP_FINAL)))
-        lines.extend(_select_group(GROUP_CN, ("DIRECT", GROUP_FINAL)))
+            lines.extend(_select_group(GROUP_GAME, ("DIRECT",)))
+        lines.extend(_select_group(GROUP_GLOBAL, ("DIRECT",)))
+        lines.extend(_select_group(GROUP_CN, ("DIRECT",)))
         lines.extend(_select_group(GROUP_FINAL, ("DIRECT", "REJECT")))
     lines.extend([
         "rule-providers:",

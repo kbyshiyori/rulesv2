@@ -22,3 +22,9 @@ AGENTS.md files; this file is the only place the retired lines are recorded.
   accepted-and-ignored compatibility argument and its tests went with this cleanup.
 
 Earlier history is in git log.
+- **Proxy groups flattened (2026-12-01, later the same day).** Select groups no
+  longer contain other groups: `📺 YouTube` / agent groups previously led with
+  `🎯 全球直连` and ended with `🐟 漏网之鱼`, and `🎯 全球直连` / `🇨🇳 中国代理` /
+  the FlClash groups ended with `🐟 漏网之鱼`, so a location switch cascaded.
+  Every select group now offers `DIRECT` plus the provider's nodes and is
+  picked independently (`🐟 漏网之鱼` keeps `DIRECT` / `REJECT`).

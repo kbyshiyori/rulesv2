@@ -99,14 +99,16 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("proxies:\n  - name:", text)
         self.assertNotIn("password:", text)
 
-    def test_hako_youtube_inherits_global_but_accepts_individual_nodes(self) -> None:
+    def test_hako_youtube_is_flat_and_accepts_individual_nodes(self) -> None:
         text = build.render([], [], "https://dns.example/dns-query")
         self.assertIn(f"  - RULE-SET,youtube,{build.GROUP_YOUTUBE}", text)
         self.assertIn(
             f'    "rule-set:youtube": "https://dns.example/dns-query#{build.GROUP_YOUTUBE}"', text,
         )
         group = text.split(f'  - name: "{build.GROUP_YOUTUBE}"\n', 1)[1].split("  - name:", 1)[0]
-        self.assertIn(f'      - "{build.GROUP_GLOBAL}"', group)
+        self.assertIn("      - DIRECT", group)
+        self.assertNotIn(f'      - "{build.GROUP_GLOBAL}"', group)
+        self.assertNotIn(f'      - "{build.GROUP_FINAL}"', group)
         self.assertIn("    use:\n      - private-provider", group)
 
     def test_game_domain_rules_keep_only_the_game_group(self) -> None:
@@ -202,10 +204,10 @@ class BuildTests(unittest.TestCase):
         game_group = text.split(f'  - name: "{build.GROUP_GAME}"\n', 1)[1].split(
             "  - name:", 1
         )[0]
-        self.assertIn(f'      - "{build.GROUP_GLOBAL}"', youtube_group)
+        self.assertNotIn(f'      - "{build.GROUP_GLOBAL}"', youtube_group)
         self.assertIn("    use:\n      - private-provider", game_group)
         self.assertIn("      - DIRECT", game_group)
-        self.assertIn(f'      - "{build.GROUP_FINAL}"', game_group)
+        self.assertNotIn(f'      - "{build.GROUP_FINAL}"', game_group)
         self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}", text)
         self.assertIn(f"DOMAIN-SUFFIX,hoyoverse.com,{build.GROUP_GAME}", text)
         self.assertIn(f"DOMAIN-SUFFIX,mihoyo.com,{build.GROUP_GAME}", text)
@@ -583,8 +585,8 @@ class BuildTests(unittest.TestCase):
         muse_group = text.split(f'  - name: "{build.GROUP_AGENTS}"\n', 1)[1].split(
             "  - name:", 1
         )[0]
-        self.assertIn(f'      - "{build.GROUP_GLOBAL}"', youtube_group)
-        self.assertIn(f'      - "{build.GROUP_GLOBAL}"', muse_group)
+        self.assertNotIn(f'      - "{build.GROUP_GLOBAL}"', youtube_group)
+        self.assertNotIn(f'      - "{build.GROUP_GLOBAL}"', muse_group)
         self.assertIn("    use:\n      - private-provider", muse_group)
         self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}", text)
         self.assertIn(f"DOMAIN,auth.meta.com,{build.GROUP_AGENTS}", text)
