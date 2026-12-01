@@ -156,14 +156,14 @@ lives in the owner's separate `vps` repo; this repo only owns rule/config genera
 ## Private device subscriptions
 
 Read `subscriptions/README.md` and `subscriptions/AGENTS.md` before subscription work.
-Cloudflare is authoritative for Android, iPhone, MacBook, iMac, and Windows nodes; do not read or overwrite iCloud for
+Cloudflare is authoritative for Android, iPhone, MacBook, iMac, Windows, and AVP nodes; do not read or overwrite iCloud for
 routine maintenance. Use `--pull` → edit ignored working YAML → `--check` → `--publish`.
 Use `--deploy-code` for Worker updates, preserving cloud nodes. Private tokens are
 provided through each agent's CLOUDFLARE_API_TOKEN Secret and the local gitignored
 `.env.subscriptions`; never print them. A legacy local `.env.cloudflare` fallback remains.
 Rules continue to publish to Pages; the authenticated Worker assembles the full
 selected device profile when it refreshes. iPhone uses Hako through a sunset alias and MacBook uses
-Hako (including Agents); Windows uses the Verge profile; AVP has not been migrated. Use --device explicitly for non-Android.
+Hako (including Agents); Windows uses the Verge profile and AVP uses Hako. Use --device explicitly for non-Android.
 
 Shared device tokens are available through the Google Drive plugin in
 `Agents/cloudflare/.env.subscriptions`; see the subscription guide for the exact

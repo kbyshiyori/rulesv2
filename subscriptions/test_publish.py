@@ -21,7 +21,7 @@ class PublisherTests(unittest.TestCase):
         existing = [{'name': d.upper() + '_CONFIG', 'type': 'json' if d == 'macbook' else 'secret_text'} for d in publish.DEVICES]
         bindings = publish.deployment_bindings(existing, 'IPHONE_CONFIG', '{"provider":"example"}')
         self.assertEqual(bindings[0], {'name': 'IPHONE_CONFIG', 'type': 'json', 'json': '{"provider":"example"}'})
-        self.assertEqual(bindings[1:], [{'name': 'ANDROID_CONFIG', 'type': 'inherit'}, {'name': 'MACBOOK_CONFIG', 'type': 'inherit'}, {'name': 'IMAC_CONFIG', 'type': 'inherit'}, {'name': 'WINDOWS_CONFIG', 'type': 'inherit'}])
+        self.assertEqual(bindings[1:], [{'name': 'ANDROID_CONFIG', 'type': 'inherit'}, {'name': 'MACBOOK_CONFIG', 'type': 'inherit'}, {'name': 'IMAC_CONFIG', 'type': 'inherit'}, {'name': 'WINDOWS_CONFIG', 'type': 'inherit'}, {'name': 'AVP_CONFIG', 'type': 'inherit'}])
         with self.assertRaises(ValueError):
             publish.deployment_bindings([{'name': 'unknown', 'type': 'secret_text'}], 'IPHONE_CONFIG', '{}')
 

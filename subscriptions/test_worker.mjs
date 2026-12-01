@@ -19,7 +19,7 @@ test('only an authenticated Android request returns the provider', async () => {
 test('wrong tokens, devices, methods, and HTTP do not disclose credentials', async () => {
   for (const request of [
     new Request(url.replace(token, 'b'.repeat(43))),
-    new Request(url.replace('/android/', '/avp/')),
+    new Request(url.replace('/android/', '/desktop/')),
     new Request('https://sub.example.com/android/provider.yaml'),
     new Request(url, { method: 'POST' }),
     new Request(url.replace('https:', 'http:')),
@@ -108,8 +108,8 @@ test('upstream errors and profile format drift fail without exposing secrets', a
 
 
 test('device secrets are isolated and each device selects its public rules', async () => {
-  const devices = {android: 'flclash.yaml', iphone: 'clash-backcn.yaml', macbook: 'clash-backcn-muse.yaml', imac: 'clash-backcn-muse.yaml', windows: 'clash-verge.yaml'};
-  const tokens = {android: 'a'.repeat(43), iphone: 'b'.repeat(43), macbook: 'c'.repeat(43), imac: 'd'.repeat(43), windows: 'e'.repeat(43)};
+  const devices = {android: 'flclash.yaml', iphone: 'clash-backcn.yaml', macbook: 'clash-backcn-muse.yaml', imac: 'clash-backcn-muse.yaml', windows: 'clash-verge.yaml', avp: 'clash-hako.yaml'};
+  const tokens = {android: 'a'.repeat(43), iphone: 'b'.repeat(43), macbook: 'c'.repeat(43), imac: 'd'.repeat(43), windows: 'e'.repeat(43), avp: 'f'.repeat(43)};
   const multiEnv = Object.fromEntries(Object.keys(devices).map(d => [d.toUpperCase() + '_CONFIG', JSON.stringify({tokenHash: createHash('sha256').update(tokens[d]).digest('hex'), provider: provider.replace('example', d)})]));
   const originalFetch = globalThis.fetch;
   try {

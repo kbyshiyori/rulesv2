@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-DEVICES = {'android': 'flclash.yaml', 'iphone': 'clash-backcn.yaml', 'macbook': 'clash-backcn-muse.yaml', 'imac': 'clash-backcn-muse.yaml', 'windows': 'clash-verge.yaml'}
+DEVICES = {'android': 'flclash.yaml', 'iphone': 'clash-backcn.yaml', 'macbook': 'clash-backcn-muse.yaml', 'imac': 'clash-backcn-muse.yaml', 'windows': 'clash-verge.yaml', 'avp': 'clash-hako.yaml'}
 DEVICE = 'android'
 PRIVATE_DIR = ROOT / 'dist/subscriptions'
 DEFAULT_PROVIDER = PRIVATE_DIR / 'android-provider.yaml'
