@@ -41,17 +41,16 @@ Windows process matching for 原神. Group names follow ACL4SSR (emoji + label).
 
 | Group | What it matches | Typical pick |
 |-------|-----------------|--------------|
-| `📺 YouTube` | MetaCubeX `youtube` rule-set | `DIRECT`, or a dedicated node |
-| `🎨 Muse` | `rules/muse.list` (`muse.ai` + Meta AI hosts) | `DIRECT`, or a dedicated node |
+| `📺 YouTube` | MetaCubeX `youtube` rule-set | inherit `🎯 全球直连`, or a dedicated node |
+| `🎨 Muse` | `rules/muse.list` (`muse.ai` + Meta AI hosts) | inherit `🎯 全球直连`, or a dedicated node |
 | `🎮 游戏` | `YuanShen.exe` **and** hoyoverse/mihoyo suffixes from `policy-domains.list` | JP/game node |
 | `🎯 全球直连` | ACL4SSR `ProxyGFWlist` / `ProxyMedia` / `Telegram` (non-CN) | `DIRECT` when abroad; an overseas node when in CN |
 | `🇨🇳 中国代理` | `redirect-to-cn`, ACL4SSR China domain/IP, MetaCubeX `cn`, `GEOIP,CN` | China node when abroad; `DIRECT` when in CN |
 | `🐟 漏网之鱼` | `MATCH` fallback | `DIRECT` when abroad; an overseas node when in CN |
 
-Groups are flat: no group contains another group. Every select group offers
-`DIRECT` plus the provider's nodes, and each group is picked independently —
-switching location means setting `🎯 全球直连` / `🇨🇳 中国代理` / `🐟 漏网之鱼`
-(and any service group) yourself. Ads still `REJECT`. LAN / `direct.list` stay `DIRECT`.
+YouTube and Muse default to `🎯 全球直连` so a location switch cascades; pick a node in
+those groups only when they need a different exit. `🎮 游戏` is independent (like FlClash):
+it does not inherit `🎯 全球直连`. Ads still `REJECT`. LAN / `direct.list` stay `DIRECT`.
 `geolocation-!cn` is not used. Verge does not emit FlClash's 18 / missav / 北美 / 安全浏览
 groups; only the `🎮 游戏` suffixes are taken from `policy-domains.list`. Unlike FlClash,
 `🐟 漏网之鱼` is only unmatched traffic — CN lists already went to `🇨🇳 中国代理` — so in CN it
@@ -236,7 +235,7 @@ follow ACL4SSR (emoji + label).
 
 | Group | What it matches | Typical pick |
 |-------|-----------------|--------------|
-| `📺 YouTube` | MetaCubeX `youtube` rule-set | `DIRECT`, or a dedicated node |
+| `📺 YouTube` | MetaCubeX `youtube` rule-set | inherit `🎯 全球直连`, or a dedicated node |
 | `🤖 Agents` | `rules/muse.list` (`muse.ai` + Meta AI hosts, plus Grok Bot via `cursor.com` / `cursor.sh`) | inherit `🎯 全球直连`, or a dedicated node |
 | `🎯 全球直连` | ACL4SSR `ProxyGFWlist` / `ProxyMedia` / `Telegram` (non-CN) | `DIRECT` when abroad; an overseas node when in CN |
 | `🇨🇳 中国代理` | `redirect-to-cn`, ACL4SSR China domain/IP, MetaCubeX `cn`, `GEOIP,CN` | China node when abroad; `DIRECT` when in CN |
