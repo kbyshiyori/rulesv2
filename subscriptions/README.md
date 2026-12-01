@@ -240,12 +240,13 @@ python3.12 subscriptions/publish.py --pull --discard-local
 | `android-revision.json` | 目标服务和节点内容的基线哈希 |
 | `android-config-url.txt` | 手机应订阅的完整配置 URL |
 | `android-url.txt` | 仅节点的 URL，兼容最初的文件名 |
-| `flclash.yaml` | 已验证完整配置的私密快照 |
+| `android-flclash.yaml` | 已验证完整配置的私密快照（命名规则：`<device>-<公共 profile>`，每台设备一份、不互相覆盖） |
 | `backups/*-android-provider.yaml` | 带时间戳的节点备份 |
 
 备份含凭据，避免复制到跟踪文件中，也不要在 diff/日志中展示备份全文。
-其他设备对应输出使用各自的 `<device>-` 前缀；完整快照文件名与该设备的公共
-profile 相同（见上表）。所有客户端导入 `*-config-url.txt` 内的地址。
+其他设备对应输出同样使用各自的 `<device>-` 前缀，完整快照为
+`<device>-<公共 profile>`（如 `iphone-clash-hako.yaml`）。所有客户端导入
+`*-config-url.txt` 内的地址。
 原有 iCloud 文件和最初的备份保留作历史副本；维护流程已不依赖它们。
 
 服务端部署后已验证三个设备的节点字节一致、完整配置可解析、鉴权和令牌隔离。

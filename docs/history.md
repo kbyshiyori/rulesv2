@@ -10,8 +10,8 @@ AGENTS.md files; this file is the only place the retired lines are recorded.
   The line dated from July 2026: it layered local overrides on the Johnshall
   `sr_backcn_ad.conf` / `sr_cnip_ad.conf` upstreams (the only maintained base with a
   ready 回国 profile and ad-block), inlined the felixonmars China-domain list
-  (~111k domains, ~5.6 MiB output), and published both directions （回国/backcn and
-  出国/cnip) to GitHub Pages. No device still consumed it.
+  (~111k domains, ~5.6 MiB output), and published both directions (回国/backcn and
+  出国/cnip) to GitHub Pages.
 - **Hako sunset aliases removed.** CI no longer publishes `clash-backcn.yaml`,
   `clash-cnip.yaml`, or `clash-backcn-muse.yaml` (byte copies of `clash-hako.yaml`
   with a `# SUNSET` header). The iPhone, MacBook, and iMac subscription Workers now

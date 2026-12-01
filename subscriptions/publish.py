@@ -240,7 +240,7 @@ def pull(base, token, discard_local=False):
 def save_outputs(base, token, full_profile):
     write_private(PRIVATE_DIR / (DEVICE + '-url.txt'), base + f'/{DEVICE}/' + token + '/provider.yaml\n')
     write_private(PRIVATE_DIR / (DEVICE + '-config-url.txt'), base + f'/{DEVICE}/' + token + '/config.yaml\n')
-    write_private(PRIVATE_DIR / DEVICES[DEVICE], full_profile)
+    write_private(PRIVATE_DIR / (DEVICE + '-' + DEVICES[DEVICE]), full_profile)
 
 
 def deploy(account, worker, token, provider):
