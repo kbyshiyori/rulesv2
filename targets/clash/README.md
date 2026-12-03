@@ -5,13 +5,13 @@ Emits one mihomo YAML profile per client, used both inside and outside mainland 
 | `--platform` | Published file | Groups |
 | --- | --- | --- |
 | `hako` (default) | `clash-hako.yaml` | YouTube / Agents / 全球直连 / 中国代理 / 漏网之鱼 |
-| `verge` | `clash-verge.yaml` | Hako groups (agent group as Muse) plus 游戏 for Windows |
+| `verge` | `clash-verge.yaml` | Same groups as Hako, plus 游戏 for Windows |
 | `flclash` | `flclash.yaml` | Android application and domain policy groups |
 
-Muse's former five-group profile is now Hako. In Hako the service group is
-`🤖 Agents`, with domains from `rules/muse.list` (Muse / Meta AI plus Grok Bot
-via Cursor); Verge keeps the same domains as `🎨 Muse`. `muse` is no longer a
-platform value.
+Muse's former five-group profile is now Hako. The service group is
+`🤖 Agents` in both Hako and Verge, with domains from `rules/muse.list`
+(Muse / Meta AI plus Grok Bot via Cursor). `muse` is no longer a platform
+value.
 All profiles use `redir-host`, `respect-rules`, and group-bound DNS resolvers.
 MetaCubeX MRS CN-domain, CN-IP, ads and YouTube sets are combined with ACL4SSR providers.
 
@@ -42,7 +42,7 @@ Windows process matching for 原神. Group names follow ACL4SSR (emoji + label).
 | Group | What it matches | Typical pick |
 |-------|-----------------|--------------|
 | `📺 YouTube` | MetaCubeX `youtube` rule-set | inherit `🎯 全球直连`, or a dedicated node |
-| `🎨 Muse` | `rules/muse.list` (`muse.ai` + Meta AI hosts) | inherit `🎯 全球直连`, or a dedicated node |
+| `🤖 Agents` | `rules/muse.list` (`muse.ai` + Meta AI hosts) | inherit `🎯 全球直连`, or a dedicated node |
 | `🎮 游戏` | `YuanShen.exe` **and** hoyoverse/mihoyo suffixes from `policy-domains.list` | JP/game node |
 | `🎯 全球直连` | ACL4SSR `ProxyGFWlist` / `ProxyMedia` / `Telegram` (non-CN) | `DIRECT` when abroad; an overseas node when in CN |
 | `🇨🇳 中国代理` | `redirect-to-cn`, ACL4SSR China domain/IP, MetaCubeX `cn`, `GEOIP,CN` | China node when abroad; `DIRECT` when in CN |
@@ -57,7 +57,7 @@ groups; only the `🎮 游戏` suffixes are taken from `policy-domains.list`. Un
 uses an overseas node, while FlClash uses `DIRECT`.
 
 DNS uses `redir-host` + `respect-rules`, with each DoH URL bound to its routing group
-(`https://…#📺 YouTube`, `#🎨 Muse`, `#🎮 游戏`, `#🎯 全球直连`, `#🇨🇳 中国代理`, default
+(`https://…#📺 YouTube`, `#🤖 Agents`, `#🎮 游戏`, `#🎯 全球直连`, `#🇨🇳 中国代理`, default
 `#🐟 漏网之鱼`). AliDNS for CN-side names, `--dns` / Cloudflare for foreign-side names. A
 bare `https://1.1.1.1/dns-query` would itself match `MATCH,🐟 漏网之鱼`, so the `#group`
 suffix is what actually sends that query through the intended exit. Node hostnames still

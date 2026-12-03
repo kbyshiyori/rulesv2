@@ -105,7 +105,7 @@ python targets/clash/build.py --platform verge \
   --policy-domains rules/policy-domains.list \
   --out /tmp/clash-verge.yaml
 grep -n 'PROCESS-NAME,YuanShen.exe,🎮 游戏' /tmp/clash-verge.yaml
-grep -n 'DOMAIN-SUFFIX,muse.ai,🎨 Muse' /tmp/clash-verge.yaml
+grep -n 'DOMAIN-SUFFIX,muse.ai,🤖 Agents' /tmp/clash-verge.yaml
 grep -n 'DOMAIN-SUFFIX,hoyoverse.com,🎮 游戏' /tmp/clash-verge.yaml
 grep -n 'RULE-SET,youtube,📺 YouTube' /tmp/clash-verge.yaml
 grep -n 'RULE-SET,acl-gfw,🎯 全球直连' /tmp/clash-verge.yaml
@@ -117,7 +117,7 @@ grep -n 'hoyoverse.com.*#🎮 游戏' /tmp/clash-verge.yaml
 
 For a DNS change also pass `--dns 'https://dns.nextdns.io/PLACEHOLDER'` and confirm the
 FlClash / Hako / Verge `nameserver-policy` foreign entries use that URL. For Hako and Verge, the same URL appears with a `#分组` suffix
-(`#🎮 游戏`, `#📺 YouTube`, `#🤖 Agents` on Hako / `#🎨 Muse` on Verge, `#🎯 全球直连`). FlClash `🎮 游戏` stays on AliDNS
+(`#🎮 游戏`, `#📺 YouTube`, `#🤖 Agents` on Hako and Verge, `#🎯 全球直连`). FlClash `🎮 游戏` stays on AliDNS
 when explicitly resolved via that group, but game domains have no dedicated FlClash
 routing/DNS entries and follow normal rules/fallback. The foreign URL is only on `🎯 全球直连` / `🇨🇦 北美` / `🔞 18` /
 `🎬 missav`. Never commit a real NextDNS URL.

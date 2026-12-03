@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build mihomo profiles for Hako, Clash Verge Rev, and FlClash.
 
-Each client has one location-switch profile. The agent group is part of
-Hako (as 🤖 Agents) and of Verge (as 🎨 Muse).
+Each client has one location-switch profile. Hako and Verge both call
+the agent group 🤖 Agents.
 """
 from __future__ import annotations
 
@@ -41,13 +41,12 @@ GROUP_MISSAV = "🎬 missav"
 GROUP_SAFE = "🛡️ 安全浏览"
 GROUP_FINAL = "🐟 漏网之鱼"
 GROUP_YOUTUBE = "📺 YouTube"
-GROUP_MUSE = "🎨 Muse"
 GROUP_AGENTS = "🤖 Agents"
 GROUP_CN = "🇨🇳 中国代理"
 ANDROID_GROUPS = (GROUP_NA, GROUP_GAME, GROUP_GLOBAL)
 FLCLASH_SELECT_GROUPS = (GROUP_18, GROUP_MISSAV, GROUP_SAFE, GROUP_GAME, GROUP_NA, GROUP_GLOBAL)
 HAKO_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_AGENTS, GROUP_GLOBAL, GROUP_CN)
-VERGE_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_MUSE, GROUP_GAME, GROUP_GLOBAL, GROUP_CN)
+VERGE_SELECT_GROUPS = (GROUP_YOUTUBE, GROUP_AGENTS, GROUP_GAME, GROUP_GLOBAL, GROUP_CN)
 POLICY_DOMAIN_TARGETS = ANDROID_GROUPS + (GROUP_18, GROUP_MISSAV, GROUP_SAFE, GROUP_FINAL, "DIRECT", "PROXY", "REJECT")
 ALWAYS_DIRECT_PACKAGES = frozenset({"com.follow.clash"})
 # FlClash 🎮 游戏 follows 🐟 漏网之鱼 by location (DIRECT in CN, a node abroad), so
@@ -161,9 +160,9 @@ def load_muse_rules(path: str) -> list[str]:
         fields = [field.strip() for field in line.split(",")]
         match [fields[0].lower(), *fields[1:]]:
             case ["domain-suffix", domain] if domain:
-                rules.append(f"DOMAIN-SUFFIX,{domain.lower().rstrip('.')},{GROUP_MUSE}")
+                rules.append(f"DOMAIN-SUFFIX,{domain.lower().rstrip('.')},{GROUP_AGENTS}")
             case ["domain", domain] if domain:
-                rules.append(f"DOMAIN,{domain.lower().rstrip('.')},{GROUP_MUSE}")
+                rules.append(f"DOMAIN,{domain.lower().rstrip('.')},{GROUP_AGENTS}")
             case _:
                 raise SystemExit(f"error: invalid muse rule at {path}:{line_number}: {raw}")
     return rules
@@ -346,13 +345,9 @@ def render(
     android_apps = android_apps or {name: [] for name in ANDROID_GROUPS}
     policy_domains = policy_domains or []
     muse_rules = muse_rules or []
-    # rules/muse.list is client-agnostic intent; Hako calls the group
-    # 🤖 Agents, Verge keeps 🎨 Muse. Retarget the loaded rules for Hako.
-    agent_group = GROUP_AGENTS if platform == "hako" else GROUP_MUSE
-    if platform == "hako":
-        muse_rules = [
-            rule.rsplit(",", 1)[0] + f",{GROUP_AGENTS}" for rule in muse_rules
-        ]
+    # rules/muse.list is client-agnostic intent; Hako and Verge both call
+    # the group 🤖 Agents.
+    agent_group = GROUP_AGENTS
     global_domains = global_domains or []
     global_rules = [f"DOMAIN-SUFFIX,{domain},{GROUP_GLOBAL}" for domain in global_domains]
     local_pikvm = not any(

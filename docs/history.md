@@ -22,3 +22,7 @@ AGENTS.md files; this file is the only place the retired lines are recorded.
   accepted-and-ignored compatibility argument and its tests went with this cleanup.
 
 Earlier history is in git log.
+- **Verge agent group unified (2026-12-04).** Clash Verge Rev's service group
+  was renamed from `🎨 Muse` to `🤖 Agents`, matching Hako. The
+  `rules/muse.list` domains (Muse / Meta AI plus Grok Bot via Cursor) are
+  unchanged; only the group name on Verge moved.

@@ -191,8 +191,8 @@ class BuildTests(unittest.TestCase):
         def group_pos(name: str) -> int:
             return group_block.index(f"  - name: \"{name}\"")
 
-        self.assertLess(group_pos(build.GROUP_YOUTUBE), group_pos(build.GROUP_MUSE))
-        self.assertLess(group_pos(build.GROUP_MUSE), group_pos(build.GROUP_GAME))
+        self.assertLess(group_pos(build.GROUP_YOUTUBE), group_pos(build.GROUP_AGENTS))
+        self.assertLess(group_pos(build.GROUP_AGENTS), group_pos(build.GROUP_GAME))
         self.assertLess(group_pos(build.GROUP_GAME), group_pos(build.GROUP_GLOBAL))
         self.assertLess(group_pos(build.GROUP_GLOBAL), group_pos(build.GROUP_CN))
         self.assertLess(group_pos(build.GROUP_CN), group_pos(build.GROUP_FINAL))
@@ -206,7 +206,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("    use:\n      - private-provider", game_group)
         self.assertIn("      - DIRECT", game_group)
         self.assertIn(f'      - "{build.GROUP_FINAL}"', game_group)
-        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}", text)
         self.assertIn(f"DOMAIN-SUFFIX,hoyoverse.com,{build.GROUP_GAME}", text)
         self.assertIn(f"DOMAIN-SUFFIX,mihoyo.com,{build.GROUP_GAME}", text)
         self.assertIn(f"PROCESS-NAME,YuanShen.exe,{build.GROUP_GAME}", text)
@@ -216,7 +216,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"GEOIP,CN,{build.GROUP_CN},no-resolve", text)
         self.assertIn(f"MATCH,{build.GROUP_FINAL}", text)
         self.assertLess(
-            text.index(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}"),
+            text.index(f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}"),
             text.index(f"DOMAIN-SUFFIX,hoyoverse.com,{build.GROUP_GAME}"),
         )
         self.assertLess(
@@ -231,7 +231,7 @@ class BuildTests(unittest.TestCase):
             text.index(f"PROCESS-NAME,YuanShen.exe,{build.GROUP_GAME}"),
             text.index(f"RULE-SET,youtube,{build.GROUP_YOUTUBE}"),
         )
-        self.assertIn('    "+.muse.ai": "https://dns.example/dns-query#🎨 Muse"', text)
+        self.assertIn('    "+.muse.ai": "https://dns.example/dns-query#🤖 Agents"', text)
         self.assertIn(
             '    "+.hoyoverse.com": "https://dns.example/dns-query#🎮 游戏"',
             text,
@@ -545,9 +545,9 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(
                 build.load_muse_rules(str(path)),
                 [
-                    f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_MUSE}",
-                    f"DOMAIN,auth.meta.com,{build.GROUP_MUSE}",
-                    f"DOMAIN,www.multimango.com,{build.GROUP_MUSE}",
+                    f"DOMAIN-SUFFIX,muse.ai,{build.GROUP_AGENTS}",
+                    f"DOMAIN,auth.meta.com,{build.GROUP_AGENTS}",
+                    f"DOMAIN,www.multimango.com,{build.GROUP_AGENTS}",
                 ],
             )
 
@@ -594,7 +594,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"DOMAIN,www.multimango.com,{build.GROUP_AGENTS}", text)
         self.assertIn(f"DOMAIN-SUFFIX,cursor.com,{build.GROUP_AGENTS}", text)
         self.assertIn(f"DOMAIN-SUFFIX,cursor.sh,{build.GROUP_AGENTS}", text)
-        self.assertNotIn(f"  - name: \"{build.GROUP_MUSE}\"", text)
+        self.assertNotIn("🎨 Muse", text)
         self.assertNotIn("graph.facebook.com", text)
         self.assertNotIn("facebook.com", text)
         self.assertIn(f"RULE-SET,youtube,{build.GROUP_YOUTUBE}", text)

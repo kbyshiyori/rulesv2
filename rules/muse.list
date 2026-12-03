@@ -4,7 +4,7 @@
 # Format:
 #   domain-suffix,<domain>
 #   domain,<hostname>
-# Hako maps these to 🤖 Agents; Clash Verge Rev maps them to 🎨 Muse.
+# Hako and Clash Verge Rev both map these to 🤖 Agents.
 # FlClash ignores this file.
 
 domain-suffix,muse.ai

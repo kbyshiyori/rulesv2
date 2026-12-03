@@ -49,14 +49,14 @@ subscription Worker — see [subscriptions/README.md](subscriptions/README.md).
   `geolocation-!cn` is not used.
 - **Clash Verge Rev is one 6-group profile.** Same location switch as Hako,
   plus Windows `YuanShen.exe` and hoyoverse/mihoyo suffixes on `🎮 游戏`. `📺 YouTube`,
-  `🎨 Muse` ([`rules/muse.list`](rules/muse.list)), `🎮 游戏`, `🎯 全球直连` (ACL4SSR
+  `🤖 Agents` ([`rules/muse.list`](rules/muse.list)), `🎮 游戏`, `🎯 全球直连` (ACL4SSR
   GFW/media/Telegram), `🇨🇳 中国代理` (`redirect-to-cn` + CN lists + `GEOIP,CN`), `🐟 漏网之鱼`
   (`MATCH` fallback). Abroad: `🎯 全球直连=DIRECT`,
   `🇨🇳 中国代理`=China node, `🐟 漏网之鱼=DIRECT`. In CN: `🎯 全球直连` / `🐟 漏网之鱼`=overseas node,
-  `🇨🇳 中国代理=DIRECT`. YouTube and Muse default to `🎯 全球直连`; pick a JP/game node in `🎮 游戏`.
+  `🇨🇳 中国代理=DIRECT`. YouTube and Agents default to `🎯 全球直连`; pick a JP/game node in `🎮 游戏`.
   DNS uses the same group-bound split
   (`redir-host` + `respect-rules`) with each DoH URL bound to the matching group
-  (`#📺 YouTube` / `#🎨 Muse` / `#🎮 游戏` / `#🎯 全球直连` / `#🇨🇳 中国代理` / `#🐟 漏网之鱼`).
+  (`#📺 YouTube` / `#🤖 Agents` / `#🎮 游戏` / `#🎯 全球直连` / `#🇨🇳 中国代理` / `#🐟 漏网之鱼`).
 - **Hako is one 5-group profile.** Same location switch as FlClash,
   without Android process groups. `📺 YouTube` (youtube rule-set), `🤖 Agents`
   ([`rules/muse.list`](rules/muse.list): Muse / Meta AI plus Grok Bot via Cursor),
@@ -83,7 +83,7 @@ rules/direct.list              # client-agnostic: optional local DIRECT exceptio
 rules/android-apps.list        # Android package -> 🇨🇦 北美 / 🎮 游戏 / 🎯 全球直连
 rules/policy-domains.list      # domain -> 18 / missav / 安全浏览 / 北美 / 游戏
 rules/global-domains.list      # all Clash clients -> 全球直连 (apex and subdomains)
-rules/muse.list                # Agent hosts (Muse / Meta AI + Grok Bot via Cursor) -> 🤖 Agents (Hako) / 🎨 Muse (Verge)
+rules/muse.list                # Agent hosts (Muse / Meta AI + Grok Bot via Cursor) -> 🤖 Agents (Hako and Verge)
 docs/nekobox-route-snapshot.json # observed Android NekoBox rules; source for the lists above
 docs/history.md                # retired lines — the only place they are recorded
 targets/clash/build.py         # emits Hako, Clash Verge Rev, and FlClash YAML
