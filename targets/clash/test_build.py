@@ -347,7 +347,7 @@ class BuildTests(unittest.TestCase):
             text,
         )
         self.assertIn(
-            f'    "+.grok.com": "https://dns.example/dns-query#{build.GROUP_GLOBAL}"',
+            f'    "+.grok.com": "https://dns.example/dns-query#{build.GROUP_NA}"',
             text,
         )
         self.assertIn(
@@ -419,7 +419,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"PROCESS-NAME,com.tailscale.ipn,{build.GROUP_GLOBAL}", text)
         self.assertNotIn(f"PROCESS-NAME,com.tailscale.ipn,{build.GROUP_NA}", text)
         self.assertIn(f"PROCESS-NAME,com.anthropic.claude,{build.GROUP_GLOBAL}", text)
-        self.assertIn(f"PROCESS-NAME,ai.x.grok,{build.GROUP_GLOBAL}", text)
+        self.assertIn(f"PROCESS-NAME,ai.x.grok,{build.GROUP_NA}", text)
+        self.assertNotIn(f"PROCESS-NAME,ai.x.grok,{build.GROUP_GLOBAL}", text)
         self.assertIn(f"PROCESS-NAME,com.x8bit.bitwarden,{build.GROUP_GLOBAL}", text)
         self.assertNotIn(f"PROCESS-NAME,com.x8bit.bitwarden,{build.GROUP_NA}", text)
         self.assertIn(f"PROCESS-NAME,us.zoom.videomeetings,{build.GROUP_NA}", text)
@@ -442,8 +443,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"DOMAIN-SUFFIX,claude.ai,{build.GROUP_GLOBAL}", text)
         self.assertIn(f"DOMAIN-SUFFIX,anthropic.com,{build.GROUP_GLOBAL}", text)
         self.assertIn(f"DOMAIN-SUFFIX,claudeusercontent.com,{build.GROUP_GLOBAL}", text)
-        self.assertIn(f"DOMAIN-SUFFIX,grok.com,{build.GROUP_GLOBAL}", text)
-        self.assertIn(f"DOMAIN-SUFFIX,x.ai,{build.GROUP_GLOBAL}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,grok.com,{build.GROUP_NA}", text)
+        self.assertIn(f"DOMAIN-SUFFIX,x.ai,{build.GROUP_NA}", text)
         self.assertIn(f"DOMAIN-SUFFIX,bitwarden.com,{build.GROUP_GLOBAL}", text)
         self.assertIn(f"DOMAIN-SUFFIX,bitwarden.net,{build.GROUP_GLOBAL}", text)
         self.assertIn(f"DOMAIN-SUFFIX,bitwarden.eu,{build.GROUP_GLOBAL}", text)

@@ -8,10 +8,10 @@
 #
 # Source: docs/nekobox-route-snapshot.json (vivo NekoBox route page).
 # First group wins if a package appears twice. YouTube and T-Life are 北美-only
-# because that rule was above 绕过app on the phone. Muse and the work/login
-# apps (Authenticator, Okta Verify, Outlook, Slack, Zoom) were moved to 北美.
-# Tailscale stays on 🎯 全球直连 with its control-plane suffixes. Claude,
-# Grok, ChatGPT, and Bitwarden do the same. Matching suffixes live in policy-domains.list
+# because that rule was above 绕过app on the phone. Muse, Grok, and the
+# work/login apps (Authenticator, Okta Verify, Outlook, Slack, Zoom) were
+# moved to 北美. Tailscale stays on 🎯 全球直连 with its control-plane suffixes.
+# Claude, ChatGPT, and Bitwarden do the same. Matching suffixes live in policy-domains.list
 # so browser hops and inner DNS follow the same group. com.follow.clash is
 # omitted here; the emitter always pins it to DIRECT.
 
@@ -25,6 +25,7 @@
 🇨🇦 北美,com.usbank.mobilebanking,U.S. Bank
 🇨🇦 北美,com.google.android.youtube,YouTube
 🇨🇦 北美,com.facebook.aura,Muse
+🇨🇦 北美,ai.x.grok,Grok
 🇨🇦 北美,com.azure.authenticator,Authenticator
 🇨🇦 北美,com.okta.android.auth,Okta Verify
 🇨🇦 北美,com.microsoft.office.outlook,Outlook
@@ -63,7 +64,6 @@
 🎯 全球直连,com.kddi.kdla.jp,povo2.0
 🎯 全球直连,com.samsung.android.app.watchmanager,三星智能穿戴
 🎯 全球直连,com.anthropic.claude,Claude
-🎯 全球直连,ai.x.grok,Grok
 🎯 全球直连,com.x8bit.bitwarden,Bitwarden
 🎯 全球直连,com.openai.chatgpt,ChatGPT
 🎯 全球直连,com.microsoft.emmx,Microsoft Edge

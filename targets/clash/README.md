@@ -97,8 +97,8 @@ subscription.
 | `🎬 missav` | `missav.ai`, `missav.ws` | JP/game node |
 | `🛡️ 安全浏览` | `browsercrp.vivo.com.cn` | usually `DIRECT` |
 | `🎮 游戏` | 原神 app only (`com.miHoYo.Yuanshen`) | `DIRECT` when in CN; jpty1-game abroad (JP exit, lower latency to 国服 than naked JP) |
-| `🇨🇦 北美` | US banks, YouTube **app**, Muse, work/login apps (Authenticator, Okta Verify, Outlook, Slack, Zoom), plus matching suffixes (banks, Slack, Okta, Zoom, Entra/Outlook login hosts) | CA/PayPal node |
-| `🎯 全球直连` | the NekoBox 绕过 apps (minus YouTube/T-Life/Muse/work-login apps), Tailscale (`com.tailscale.ipn` plus `tailscale.com` / `tailscale.io`), Claude (`com.anthropic.claude` plus `claude.ai` / `anthropic.com` / `claudeusercontent.com`), Grok (`ai.x.grok` plus `grok.com` / `x.ai`), Bitwarden (`com.x8bit.bitwarden` plus `bitwarden.com` / `bitwarden.net` / `bitwarden.eu` / `vault.kbyshiyori.com`), iCloud suffixes (`icloud.com`, `icloud-content.com`, CloudKit, `me.com` / `mac.com`, Private Relay), **and** ACL4SSR `ProxyGFWlist` / `ProxyMedia` / `Telegram` for the browser | `DIRECT` when abroad; an overseas node when in CN |
+| `🇨🇦 北美` | US banks, YouTube **app**, Muse, Grok (`ai.x.grok`), work/login apps (Authenticator, Okta Verify, Outlook, Slack, Zoom), plus matching suffixes (banks, `grok.com` / `x.ai`, Slack, Okta, Zoom, Entra/Outlook login hosts) | CA/PayPal node |
+| `🎯 全球直连` | the NekoBox 绕过 apps (minus YouTube/T-Life/Muse/Grok/work-login apps), Tailscale (`com.tailscale.ipn` plus `tailscale.com` / `tailscale.io`), Claude (`com.anthropic.claude` plus `claude.ai` / `anthropic.com` / `claudeusercontent.com`), Bitwarden (`com.x8bit.bitwarden` plus `bitwarden.com` / `bitwarden.net` / `bitwarden.eu` / `vault.kbyshiyori.com`), iCloud suffixes (`icloud.com`, `icloud-content.com`, CloudKit, `me.com` / `mac.com`, Private Relay), **and** ACL4SSR `ProxyGFWlist` / `ProxyMedia` / `Telegram` for the browser | `DIRECT` when abroad; an overseas node when in CN |
 | `🐟 漏网之鱼` | CN lists, `redirect-to-cn`, `GEOIP,CN`, unmatched `MATCH` | China node when abroad; `DIRECT` when in CN |
 
 Rules are emitted in that order, so domain groups win over app groups. YouTube **app** still beats the later YouTube rule-set.
@@ -118,9 +118,10 @@ names use AliDNS via `🐟 漏网之鱼`. Node hostnames still use `system`. Inn
 **app** traffic stays `🇨🇦 北美`; YouTube **DNS** follows the youtube rule-set
 (`🎯 全球直连`) — both foreign. Slack / Okta / Zoom / Outlook / Entra suffixes
 share `🇨🇦 北美` with the apps so a browser SSO hop does not fall through to
-`🎯 全球直连` or `MATCH`. Tailscale control-plane suffixes share `🎯 全球直连`
-with the app, as do Claude (`claude.ai`, `anthropic.com`, `claudeusercontent.com`),
-Grok (`grok.com`, `x.ai`), and Bitwarden (`bitwarden.com`, `bitwarden.net`,
+`🎯 全球直连` or `MATCH`; Grok (`grok.com`, `x.ai`) does the same. Tailscale
+control-plane suffixes share `🎯 全球直连` with the app, as do Claude
+(`claude.ai`, `anthropic.com`, `claudeusercontent.com`) and Bitwarden
+(`bitwarden.com`, `bitwarden.net`,
 `bitwarden.eu`, plus the self-hosted `vault.kbyshiyori.com`). International iCloud suffixes share that group too.
 ChatGPT (`com.openai.chatgpt`), Edge (`com.microsoft.emmx`), and Chrome
 (`com.android.chrome`) also use `🎯 全球直连`. ChatGPT's `openai.com` /
