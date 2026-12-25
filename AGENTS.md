@@ -141,7 +141,7 @@ lives in the owner's separate `vps` repo; this repo only owns rule/config genera
 ## Private device subscriptions
 
 Read `subscriptions/README.md` and `subscriptions/AGENTS.md` before subscription work.
-Cloudflare is authoritative for Android, iPhone, MacBook, iMac, Windows, and AVP nodes; do not read or overwrite iCloud for
+Cloudflare is authoritative for Android, iPhone, MacBook, iMac, Windows, AVP, and Louisa nodes; do not read or overwrite iCloud for
 routine maintenance. Use `--pull` → edit ignored working YAML → `--check` → `--publish`.
 Use `--deploy-code` for Worker updates, preserving cloud nodes. Private tokens are
 provided through each agent's CLOUDFLARE_API_TOKEN Secret and the local gitignored

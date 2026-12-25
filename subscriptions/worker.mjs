@@ -22,6 +22,7 @@ const DEVICES = {
   imac: { binding: 'IMAC_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
   windows: { binding: 'WINDOWS_CONFIG', profile: 'clash-verge.yaml', ipv6Off: false },
   avp: { binding: 'AVP_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
+  louisa: { binding: 'LOUISA_CONFIG', profile: 'clash-hako.yaml', ipv6Off: false },
 };
 
 export function renderProfile(source, providerUrl, ipv6Off = true) {
@@ -47,9 +48,9 @@ export default {
     if (request.method !== 'GET' && !head) return reply('Not found\n', 404);
     const url = new URL(request.url);
     if (url.protocol !== 'https:') return reply('Not found\n', 404, head);
-    const match = /^\/(android|iphone|macbook|imac|windows|avp)\/([A-Za-z0-9_-]{43})\/(provider|config)\.yaml$/.exec(url.pathname);
+    const match = /^\/(android|iphone|macbook|imac|windows|avp|louisa)\/([A-Za-z0-9_-]{43})\/(provider|config)\.yaml$/.exec(url.pathname);
     const bearer = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get('Authorization') || '');
-    const plain = /^\/(android|iphone|macbook|imac|windows|avp)\/(provider|config)\.yaml$/.exec(url.pathname);
+    const plain = /^\/(android|iphone|macbook|imac|windows|avp|louisa)\/(provider|config)\.yaml$/.exec(url.pathname);
     const device = match?.[1] || plain?.[1];
     const token = match?.[2] || (plain ? bearer?.[1] : null);
     const kind = match?.[3] || plain?.[2];

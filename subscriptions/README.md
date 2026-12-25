@@ -2,10 +2,10 @@
 
 **Android、iPhone、MacBook 节点的维护来源是 Cloudflare。**
 公开规则、构建器、Worker 和发布工具保存在本仓库；各设备节点存在 Worker 各自的
-`ANDROID_CONFIG` / `IPHONE_CONFIG` / `MACBOOK_CONFIG` / `IMAC_CONFIG` / `WINDOWS_CONFIG` / `AVP_CONFIG` JSON 运行时变量中。本机 `dist/subscriptions/` 是可删除、可重建的
+`ANDROID_CONFIG` / `IPHONE_CONFIG` / `MACBOOK_CONFIG` / `IMAC_CONFIG` / `WINDOWS_CONFIG` / `AVP_CONFIG` / `LOUISA_CONFIG` JSON 运行时变量中。本机 `dist/subscriptions/` 是可删除、可重建的
 私密工作副本和备份，不是另一份长期维护的节点来源。
 
-已接入以下六个设备，各有独立订阅令牌：
+已接入以下七个设备，各有独立订阅令牌：
 
 | `--device` | 完整配置的公共来源 | 节点配置 |
 | --- | --- | --- |
@@ -15,9 +15,10 @@
 | `imac` | `clash-hako.yaml` | 节点与 Android 逐字节相同（同一份 provider），仅客户端 profile 不同 |
 | `windows` | `clash-verge.yaml` | VLESS 与 MacBook 相同（h2mux）；WireGuard 用本机 IP 与密钥 |
 | `avp` | `clash-hako.yaml` | DMIT 仍使用 Vision 且 UUID 独立（尚未与 iPhone / MacBook / Windows 对齐）；WireGuard 用本机 IP 与密钥 |
+| `louisa` | `clash-hako.yaml` | 仅一个节点：DMIT Santa Clara 的 louisa 专用 mux 用户（h2mux），与 iPhone 共用 Hako 分流规则（2026-12-25 接入） |
 
 这是 Clash YAML 订阅。
-iPhone 与 MacBook 的 IPv6 跟随各自公共主配置。六个设备已全部迁移。
+iPhone 与 MacBook 的 IPv6 跟随各自公共主配置。七个设备已全部迁移。
 
 节点构成（2026-12-01 按线上 binding 核对）：DMIT 的 h2mux VLESS 按服务器共用
 UUID，iPhone / MacBook / Windows / Android / iMac 五台一致；JPTY1 的 Vision
